@@ -299,7 +299,9 @@ def build_style(t: dict, opacity: float | None) -> dict:
     # Frosted mode: Zed paints the window `background` first and draws the
     # editor, panels, bars and tabs on top of it. Translucent layers stack
     # (two at 81% look 96% opaque), so only the window background carries
-    # COSMIC's opacity. Docked surfaces are fully transparent ("base"), and
+    # COSMIC's opacity. Docked surfaces are fully transparent ("base"), except
+    # the title bar and status bar: Zed does not paint the window background
+    # behind them, so they get it themselves ("window_bg"). Elsewhere
     # primary-coloured areas get a light tint ("tint") that keeps COSMIC's
     # container contrast without adding much opacity. Popovers and menus
     # stay nearly opaque so text under them doesn't show through.
@@ -377,9 +379,9 @@ def build_style(t: dict, opacity: float | None) -> dict:
         "icon.placeholder": hexc(placeholder),
         "icon.accent": hexc(acc["base"]),
 
-        "status_bar.background": base(bg["base"]),
-        "title_bar.background": base(bg["base"]),
-        "title_bar.inactive_background": base(bg["base"]),
+        "status_bar.background": window_bg(bg["base"]),
+        "title_bar.background": window_bg(bg["base"]),
+        "title_bar.inactive_background": window_bg(bg["base"]),
         "toolbar.background": base(pri["base"]),
         "tab_bar.background": base(bg["base"]),
         "tab.inactive_background": base(bg["base"]),
